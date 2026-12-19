@@ -1,0 +1,710 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --bg: #11121a;
+    --panel: #1b1d29;
+    --text: #f5f2ec;
+    --muted: #9c9eac;
+    --purple: #a78bfa;
+    --pink: #f5a1c8;
+    --border: #303141;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.header {
+    height: 85px;
+    padding: 0 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.header nav {
+    display: flex;
+    gap: 30px;
+}
+
+.header nav a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.header nav a:hover {
+    color: var(--purple);
+}
+
+.header-tag {
+    padding: 9px 14px;
+    border: 1px solid #554b76;
+    border-radius: 30px;
+    color: var(--purple);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 80px 12%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+        radial-gradient(ellipse at 80% 50%, #48336a55, transparent 40%),
+        var(--bg);
+}
+
+.hero-content {
+    max-width: 470px;
+}
+
+.eyebrow {
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 8vw, 85px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.hero h1 span,
+.about h2 span {
+    color: var(--purple);
+}
+
+.hero-content > p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin: 22px 0 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--purple);
+    color: #171323;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 15px 23px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #c4b5fd;
+    transform: translateY(-4px);
+}
+
+.hero-art {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    flex-shrink: 0;
+}
+
+.hero-circle {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a78bfa, #ec8bb8);
+    top: 50px;
+    left: 60px;
+    animation: float 5s ease-in-out infinite;
+    box-shadow: 0 0 80px #a78bfa55;
+}
+
+.hero-square {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: #f6b66b;
+    top: 10px;
+    right: 5px;
+    transform: rotate(25deg);
+    border-radius: 15px;
+    animation: rotate 12s linear infinite;
+}
+
+.hero-ring {
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border: 12px solid #7dd3c7;
+    border-radius: 50%;
+    bottom: 10px;
+    right: 0;
+}
+
+.hero-dot {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: #f5a1c8;
+    border-radius: 50%;
+    bottom: 40px;
+    left: 20px;
+}
+
+.gallery {
+    padding: 95px 9%;
+    background: #161722;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.art-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.art-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.art-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px #00000055;
+}
+
+.artwork {
+    height: 235px;
+    position: relative;
+    overflow: hidden;
+}
+
+.art-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.art-info h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.art-info p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.art-number {
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ART 01: SUNSET */
+
+.sunset {
+    background: linear-gradient(#f7a878, #a75e91 65%, #453e78);
+}
+
+.sun {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #ffe2a5;
+    top: 42px;
+    left: calc(50% - 45px);
+    box-shadow: 0 0 40px #ffdc9b88;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 30px;
+    width: 0;
+    height: 0;
+    border-left: 120px solid transparent;
+    border-right: 120px solid transparent;
+}
+
+.mountain-back {
+    left: -20px;
+    border-bottom: 125px solid #594d82;
+}
+
+.mountain-front {
+    right: -25px;
+    border-bottom: 95px solid #353d6d;
+}
+
+.water {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 35px;
+    background: #353b68;
+}
+
+/* ART 02: GEOMETRY */
+
+.geometry {
+    background: #e6d9ce;
+}
+
+.geo-circle {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #d66c64;
+    top: 55px;
+    left: 35px;
+}
+
+.geo-square {
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    background: #4b6871;
+    top: 35px;
+    right: 40px;
+    transform: rotate(18deg);
+}
+
+.geo-triangle {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-bottom: 120px solid #d5a35e;
+    bottom: -5px;
+    left: calc(50% - 75px);
+}
+
+.geo-ring {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border: 8px solid #f7f0e5;
+    border-radius: 50%;
+    left: calc(50% - 32px);
+    top: 20px;
+}
+
+/* ART 03: SPACE */
+
+.orbit {
+    background: radial-gradient(circle at center, #34265d, #13172f);
+}
+
+.orbit-sun {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    background: linear-gradient(135deg, #f8bd81, #d87bb5);
+    border-radius: 50%;
+    left: calc(50% - 42px);
+    top: 75px;
+    box-shadow: 0 0 40px #d87bb577;
+}
+
+.orbit-ring {
+    position: absolute;
+    border: 2px solid #b8a5ee88;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+}
+
+.ring-one {
+    width: 260px;
+    height: 105px;
+}
+
+.ring-two {
+    width: 190px;
+    height: 155px;
+    transform: translate(-50%, -50%) rotate(55deg);
+}
+
+.orbit-planet {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #7de1d2;
+    border-radius: 50%;
+    top: 75px;
+    right: 75px;
+    box-shadow: 0 0 20px #7de1d2;
+}
+
+/* ART 04: FLOWER */
+
+.flower {
+    background: linear-gradient(145deg, #f4c6ce, #c99bbd);
+}
+
+.petal {
+    position: absolute;
+    width: 65px;
+    height: 105px;
+    border-radius: 50%;
+    background: #fff0c8;
+    left: calc(50% - 32px);
+    top: 65px;
+    transform-origin: 50% 100%;
+}
+
+.petal-one {
+    transform: rotate(0deg);
+}
+
+.petal-two {
+    transform: rotate(90deg);
+}
+
+.petal-three {
+    transform: rotate(180deg);
+}
+
+.petal-four {
+    transform: rotate(270deg);
+}
+
+.flower-center {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: #db995e;
+    border-radius: 50%;
+    left: calc(50% - 24px);
+    top: 94px;
+    box-shadow: 0 0 15px #d58c4c88;
+}
+
+/* ART 05: OCEAN */
+
+.waves {
+    background: linear-gradient(#f5c0a3, #a6cbd0);
+}
+
+.wave-sun {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #ffe7b0;
+    top: 30px;
+    right: 45px;
+}
+
+.wave {
+    position: absolute;
+    width: 150%;
+    height: 110px;
+    left: -25%;
+    border-radius: 50% 50% 0 0;
+}
+
+.wave-one {
+    background: #6a9da7;
+    bottom: -45px;
+    transform: rotate(-6deg);
+}
+
+.wave-two {
+    background: #467b8e;
+    bottom: -65px;
+    left: -15%;
+    transform: rotate(5deg);
+}
+
+.wave-three {
+    background: #294d70;
+    bottom: -90px;
+    transform: rotate(-3deg);
+}
+
+/* ART 06: NEON */
+
+.neon {
+    background: #171329;
+}
+
+.neon-circle {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border: 5px solid #d78aff;
+    border-radius: 50%;
+    top: 50px;
+    left: calc(50% - 65px);
+    box-shadow: 0 0 15px #d78aff, inset 0 0 15px #d78aff;
+    animation: pulse 3s ease-in-out infinite;
+}
+
+.neon-line {
+    position: absolute;
+    width: 180px;
+    height: 3px;
+    background: #78e7e1;
+    top: 115px;
+    left: calc(50% - 90px);
+    box-shadow: 0 0 15px #78e7e1;
+    transform: rotate(-30deg);
+}
+
+.neon-square {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border: 3px solid #f5a1c8;
+    bottom: 20px;
+    right: 35px;
+    transform: rotate(35deg);
+    box-shadow: 0 0 15px #f5a1c8;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 100px 20px;
+    text-align: center;
+    max-width: 720px;
+    margin: auto;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.about > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.tech-list span {
+    padding: 10px 16px;
+    background: #222334;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: #c4b5fd;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 9%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.copyright {
+    font-size: 10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .hero {
+        padding: 70px 7%;
+    }
+
+    .art-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-art {
+        transform: scale(0.8);
+    }
+
+    .gallery {
+        padding: 75px 6%;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 5%;
+        height: 75px;
+    }
+
+    .header nav {
+        gap: 15px;
+    }
+
+    .header nav a {
+        font-size: 11px;
+    }
+
+    .header-tag {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7% 25px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .hero-art {
+        width: 300px;
+        height: 300px;
+        transform: scale(0.85);
+        margin-top: -15px;
+    }
+
+    .gallery {
+        padding: 65px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 33px;
+    }
+
+    .art-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .artwork {
+        height: 250px;
+    }
+
+    .about {
+        padding: 75px 7%;
+    }
+
+    .about h2 {
+        font-size: 31px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
